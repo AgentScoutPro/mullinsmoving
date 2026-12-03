@@ -276,3 +276,11 @@ export const finale = {
   body: "Tell us where you're headed and what matters most. We'll take it from there.",
   ethos: "Mullins Moving exists to move people forward. We're here to protect your peace of mind, grow leaders on our crews, and leave every person and place better than we found it.",
 };
+
+export const reviewsSection = {
+  title: "Stories worth moving.",
+  body: "Real words from families and businesses who moved with Mullins, pulled from our Google reviews.",
+  googleMapsUrl: "https://www.google.com/maps?cid=4899447267962547978",
+  value: "Honoring the Moment",
+  standard: "New baby, new job, loss or a fresh start, we treat every move with respect and sensitivity.",
+};

@@ -1,8 +1,9 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Reviews } from "./Reviews";
 import {
   badges, cityGroups, crew, faqs, finale, hero, journal, journey, movingGuidePdf, nap, navCities,
   proof, protection, quoteLink, resources, reviewsLinks, services, servicesSection, social, tagline,
-  turningPoint, u, valley, whyMullins,
+  turningPoint, u, valley, whyMullins, reviewsSection,
 } from "./content";
 
 /* ---------- Small pieces ---------- */
@@ -558,6 +559,7 @@ export function App() {
         <WhyMullins />
         <Protection />
         <Journey />
+        <Reviews ethos={<Ethos value={reviewsSection.value} line={reviewsSection.standard} />} />
         <Crew />
         <Services />
         <Valley />
