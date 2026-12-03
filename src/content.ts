@@ -24,15 +24,15 @@ export const tagline = "Top-Tier Moving. Driven with Heart.™";
 
 export type NavLink = { label: string; href: string };
 
-export const services: (NavLink & { blurb: string })[] = [
-  { label: "Residential Moving", href: "/residential-moving", blurb: "Homes of every size, packed, protected and placed with care." },
-  { label: "Local Moving", href: "/local-moving", blurb: "Across town or across the Valley, on time and organized." },
-  { label: "Long-Distance Moving", href: "/long-distance-moving", blurb: "Interstate moves under our own USDOT authority." },
-  { label: "Commercial Moving", href: "/commercial-moving-services", blurb: "Office moves scheduled to keep downtime to a minimum." },
-  { label: "White Glove Moving", href: "/white-glove-moving-service", blurb: "Artwork, antiques and high-value pieces, handled like our own." },
-  { label: "Senior Moving", href: "/senior-moving-services-az", blurb: "Patient, respectful help for a parent's next season." },
-  { label: "Military Moving", href: "/military-movers", blurb: "Flexible, dependable moves for the people who serve." },
-  { label: "First Responder Moving", href: "/first-responder-movers", blurb: "Thank-you-level care for those who show up for us." },
+export const services: (NavLink & { blurb: string; icon: string })[] = [
+  { icon: "home", label: "Residential Moving", href: "/residential-moving", blurb: "Homes of every size, packed, protected and placed with care." },
+  { icon: "pin", label: "Local Moving", href: "/local-moving", blurb: "Across town or across the Valley, on time and organized." },
+  { icon: "truck", label: "Long-Distance Moving", href: "/long-distance-moving", blurb: "Interstate moves under our own USDOT authority." },
+  { icon: "building", label: "Commercial Moving", href: "/commercial-moving-services", blurb: "Office moves scheduled to keep downtime to a minimum." },
+  { icon: "gem", label: "White Glove Moving", href: "/white-glove-moving-service", blurb: "Artwork, antiques and high-value pieces, handled like our own." },
+  { icon: "heart", label: "Senior Moving", href: "/senior-moving-services-az", blurb: "Patient, respectful help for a parent's next season." },
+  { icon: "medal", label: "Military Moving", href: "/military-movers", blurb: "Flexible, dependable moves for the people who serve." },
+  { icon: "shield", label: "First Responder Moving", href: "/first-responder-movers", blurb: "Thank-you-level care for those who show up for us." },
 ];
 
 export const navCities: NavLink[] = [
@@ -113,12 +113,12 @@ export const turningPoint = {
   title: "Moving isn't about boxes. It's about what comes next.",
   body: "A new job, a new baby, a new school, a fresh start after a hard season. Every move is a turning point. Mullins Moving is a heart-centered Phoenix moving company that handles the physical move with excellence and honors what it means to you, across Phoenix, Scottsdale, Chandler, Gilbert, Mesa, Tempe, Paradise Valley and the rest of Arizona.",
   moments: [
-    { title: "A growing family", text: "More room, a new school, a home that fits.", href: "/residential-moving" },
-    { title: "A treasured home", text: "Art, antiques and finishes that deserve white-glove care.", href: "/white-glove-moving-service" },
-    { title: "A new job out of state", text: "Interstate moves, planned and on schedule.", href: "/long-distance-moving" },
-    { title: "A parent's next season", text: "Downsizing with patience and dignity.", href: "/senior-moving-services-az" },
-    { title: "A business on the move", text: "Office relocations that keep you working.", href: "/commercial-moving-services" },
-    { title: "Those who serve", text: "Military and first responder families.", href: "/military-movers" },
+    { icon: "home", title: "A growing family", text: "More room, a new school, a home that fits.", href: "/residential-moving" },
+    { icon: "gem", title: "A treasured home", text: "Art, antiques and finishes that deserve white-glove care.", href: "/white-glove-moving-service" },
+    { icon: "truck", title: "A new job out of state", text: "Interstate moves, planned and on schedule.", href: "/long-distance-moving" },
+    { icon: "heart", title: "A parent's next season", text: "Downsizing with patience and dignity.", href: "/senior-moving-services-az" },
+    { icon: "building", title: "A business on the move", text: "Office relocations that keep you working.", href: "/commercial-moving-services" },
+    { icon: "medal", title: "Those who serve", text: "Military and first responder families.", href: "/military-movers" },
   ],
   value: "Our Purpose",
   standard: "We handle the physical move with excellence while honoring the emotional weight behind it.",

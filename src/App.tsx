@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   badges, cityGroups, crew, faqs, finale, hero, journal, journey, movingGuidePdf, nap, navCities,
   proof, protection, quoteLink, resources, reviewsLinks, services, servicesSection, social, tagline,
@@ -14,6 +14,11 @@ const icons: Record<string, ReactNode> = {
   box: <><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z" /><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" /></>,
   chat: <><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9.5h8M8 12.5h5" /></>,
   phone: <path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3c0 1-.8 1.8-1.8 1.8C10.2 19.2 4.8 13.8 4.8 5.3c0-1 .8-1.8 1.8-1.8Z" />,
+  home: <><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5" /></>,
+  gem: <><path d="M7 4h10l4 5-9 11L3 9l4-5Z" /><path d="M3 9h18M9.5 4 12 9l2.5-5M12 9v11" /></>,
+  building: <><path d="M5 20.5V4h10v16.5M15 9h4v11.5M3 20.5h18" /><path d="M8 7.5h1M11 7.5h1M8 11h1M11 11h1M8 14.5h1M11 14.5h1" /></>,
+  medal: <><circle cx="12" cy="15" r="5" /><path d="m8.5 3 3.5 7 3.5-7M12 13v4" /></>,
+  pin: <><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.8" r="2.3" /></>,
   truck: <><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7" /><circle cx="6.5" cy="17" r="1.8" /><circle cx="17" cy="17" r="1.8" /></>,
 };
 
@@ -48,6 +53,9 @@ function Section({ id, tone = "night", className = "", children }: { id?: string
     </section>
   );
 }
+
+/** Stagger index for card entrance animations. */
+const st = (i: number) => ({ "--i": i } as CSSProperties);
 
 /* ---------- Header ---------- */
 
@@ -111,7 +119,7 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <picture className="hero-media">
         <img
-          src="/images/mullins-truck-1920.webp"
+          data-parallax="0.22" src="/images/mullins-truck-1920.webp"
           srcSet="/images/mullins-truck-720.webp 720w, /images/mullins-truck-1100.webp 1100w, /images/mullins-truck-1920.webp 1920w"
           sizes="100vw" width="1920" height="1280" fetchPriority="high"
           alt="Mullins Moving mover with a hand truck walking up a Phoenix-area driveway beside the purple and gold Mullins box truck"
@@ -147,10 +155,11 @@ function TurningPoint() {
           <Ethos value={turningPoint.value} line={turningPoint.standard} />
         </div>
       </div>
-      <ul className="moments">
-        {turningPoint.moments.map((m) => (
-          <li key={m.title}>
-            <a href={u(m.href)}>
+      <ul className="moments cards">
+        {turningPoint.moments.map((m, i) => (
+          <li key={m.title} style={st(i)}>
+            <a className="card card-link" href={u(m.href)}>
+              <span className="icon-ring"><Icon name={m.icon} /></span>
               <h3>{m.title}</h3>
               <p>{m.text}</p>
               <span className="moment-go" aria-hidden="true">→</span>
@@ -164,34 +173,41 @@ function TurningPoint() {
 
 function WhyMullins() {
   return (
-    <Section tone="deep">
-      <div className="split split-media">
-        <div>
-          <h2>{whyMullins.title}</h2>
-          <p className="body-lg">{whyMullins.body}</p>
-          <Ethos value={whyMullins.value} line={whyMullins.standard} />
-          <a className="btn btn-gold" href={quoteLink}>{whyMullins.cta.label}</a>
-        </div>
-        <figure className="photo">
-          <img src="/images/mullins-crew-1450.webp" srcSet="/images/mullins-crew-800.webp 800w, /images/mullins-crew-1450.webp 1450w"
-            sizes="(min-width: 960px) 45vw, 100vw" width="1450" height="1088" loading="lazy" decoding="async"
+    <section className="section band-section" data-reveal aria-labelledby="why-title">
+      <div className="band">
+        <div className="band-media" aria-hidden="false">
+          <img data-parallax="0.18" src="/images/mullins-crew-1450.webp"
+            srcSet="/images/mullins-crew-800.webp 800w, /images/mullins-crew-1450.webp 1450w" sizes="100vw"
+            width="1450" height="1088" loading="lazy" decoding="async"
             alt="The Mullins Moving crew in branded shirts celebrating with a happy client after her move" />
-        </figure>
+        </div>
+        <div className="band-shade" aria-hidden="true" />
+        <span className="gold-line" aria-hidden="true" />
+        <div className="wrap band-inner">
+          <div className="band-copy">
+            <h2 id="why-title">{whyMullins.title}</h2>
+            <p className="body-lg">{whyMullins.body}</p>
+            <Ethos value={whyMullins.value} line={whyMullins.standard} />
+            <a className="btn btn-gold" href={quoteLink}>{whyMullins.cta.label}</a>
+          </div>
+        </div>
       </div>
-      <div className="pillars">
-        {whyMullins.pillars.map((p) => (
-          <article key={p.title} className="card">
-            <span className="icon-ring"><Icon name={p.icon} /></span>
-            <h3>{p.title}</h3>
-            <dl>
-              {p.items.map((i) => (
-                <div key={i.name}><dt>{i.name}</dt><dd>{i.text}</dd></div>
-              ))}
-            </dl>
-          </article>
-        ))}
+      <div className="wrap">
+        <div className="pillars cards">
+          {whyMullins.pillars.map((p, i) => (
+            <article key={p.title} className="card" style={st(i)}>
+              <span className="icon-ring"><Icon name={p.icon} /></span>
+              <h3>{p.title}</h3>
+              <dl>
+                {p.items.map((it) => (
+                  <div key={it.name}><dt>{it.name}</dt><dd>{it.text}</dd></div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -200,16 +216,16 @@ function Protection() {
     <Section>
       <div className="split split-media reverse">
         <figure className="photo photo-tall">
-          <img src="/images/mullins-packing-1000.webp" srcSet="/images/mullins-packing-600.webp 600w, /images/mullins-packing-1000.webp 1000w"
+          <img data-parallax="0.12" src="/images/mullins-packing-1000.webp" srcSet="/images/mullins-packing-600.webp 600w, /images/mullins-packing-1000.webp 1000w"
             sizes="(min-width: 960px) 40vw, 100vw" width="1000" height="1500" loading="lazy" decoding="async"
             alt="Mullins mover loading blanket-wrapped and shrink-wrapped furniture into an organized moving truck" />
         </figure>
         <div>
           <h2>{protection.title}</h2>
           <p className="body-lg">{protection.body}</p>
-          <ul className="feature-list">
-            {protection.items.map((i) => (
-              <li key={i.title}>
+          <ul className="feature-list cards">
+            {protection.items.map((i, idx) => (
+              <li key={i.title} className="card card-row" style={st(idx)}>
                 <span className="icon-ring"><Icon name={i.icon} /></span>
                 <div>
                   <h3>{i.title}</h3>
@@ -233,9 +249,9 @@ function Journey() {
         <h2>{journey.title}</h2>
         <p className="body-lg">{journey.body}</p>
       </div>
-      <ol className="steps">
+      <ol className="steps cards">
         {journey.steps.map((s, i) => (
-          <li key={s.title}>
+          <li key={s.title} className="card" style={st(i)}>
             <span className="step-num">{i + 1}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -266,15 +282,15 @@ function Crew() {
           </blockquote>
           <TextLink href={crew.cta.href}>{crew.cta.label}</TextLink>
         </div>
-        <figure className="photo">
-          <img src="/images/mullins-driver-1400.webp" srcSet="/images/mullins-driver-800.webp 800w, /images/mullins-driver-1400.webp 1400w"
+        <figure className="photo photo-wide">
+          <img data-parallax="0.12" src="/images/mullins-driver-1400.webp" srcSet="/images/mullins-driver-800.webp 800w, /images/mullins-driver-1400.webp 1400w"
             sizes="(min-width: 960px) 45vw, 100vw" width="1400" height="933" loading="lazy" decoding="async"
             alt="Smiling Mullins Moving driver in the cab of the purple Mullins truck in front of an Arizona home" />
         </figure>
       </div>
-      <ul className="values">
-        {crew.values.map((v) => (
-          <li key={v.name}><h3>{v.name}</h3><p>“{v.standard}”</p></li>
+      <ul className="values cards">
+        {crew.values.map((v, i) => (
+          <li key={v.name} className="card" style={st(i)}><h3>{v.name}</h3><p>“{v.standard}”</p></li>
         ))}
       </ul>
       <Ethos value={crew.value} line={crew.standard} />
@@ -289,10 +305,11 @@ function Services() {
         <h2>{servicesSection.title}</h2>
         <p className="body-lg">{servicesSection.body}</p>
       </div>
-      <ul className="services">
-        {services.map((s) => (
-          <li key={s.label}>
-            <a href={u(s.href)}>
+      <ul className="services cards">
+        {services.map((s, i) => (
+          <li key={s.label} style={st(i)}>
+            <a className="card card-link" href={u(s.href)}>
+              <span className="icon-ring"><Icon name={s.icon} /></span>
               <h3>{s.label}</h3>
               <p>{s.blurb}</p>
               <span className="go" aria-hidden="true">→</span>
@@ -349,8 +366,8 @@ function Proof() {
           </div>
         </div>
         <div>
-          <ul className="stats">
-            {proof.stats.map((s) => <li key={s.label}><strong>{s.value}</strong><span>{s.label}</span></li>)}
+          <ul className="stats cards">
+            {proof.stats.map((s, i) => <li key={s.label} className="card" style={st(i)}><strong>{s.value}</strong><span>{s.label}</span></li>)}
           </ul>
           <ul className="badges">
             {badges.map((b) => <li key={b.label}>{b.href ? <a href={b.href} rel="noopener" target="_blank">{b.label}</a> : b.label}</li>)}
@@ -391,10 +408,10 @@ function Journal() {
         <h2>{journal.title}</h2>
         <TextLink href={journal.cta.href}>{journal.cta.label}</TextLink>
       </div>
-      <ul className="posts">
-        {journal.posts.map((p) => (
-          <li key={p.href}>
-            <a href={u(p.href)}>
+      <ul className="posts cards">
+        {journal.posts.map((p, i) => (
+          <li key={p.href} style={st(i)}>
+            <a className="card card-link" href={u(p.href)}>
               <span className="post-kicker">{p.kicker}</span>
               <h3>{p.title}</h3>
               <span className="go">Read the guide →</span>
@@ -505,6 +522,30 @@ export function App() {
     }, { rootMargin: "0px 0px -12% 0px" });
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
+  }, []);
+
+  // Parallax: photos drift slower than the page. Transform-only, off for reduced motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const imgs = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      for (const img of imgs) {
+        const box = img.parentElement!.getBoundingClientRect();
+        if (box.bottom < -100 || box.top > vh + 100) continue;
+        const speed = parseFloat(img.dataset.parallax || "0.15");
+        const max = box.height * 0.13; // image is 30% taller than its frame, so never show an edge
+        const offset = Math.max(-max, Math.min(max, (box.top + box.height / 2 - vh / 2) * -speed));
+        img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      }
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
   }, []);
 
   return (
