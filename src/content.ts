@@ -295,3 +295,22 @@ export const reviewsSection = {
   value: "Honoring the Moment",
   standard: "New baby, new job, loss or a fresh start, we treat every move with respect and sensitivity.",
 };
+
+/* Real Mullins job photos (client-supplied). */
+export const specialtyPhotos = [
+  { src: "/images/mullins-piano-wrap-800.webp", caption: "Pianos, padded and strapped", alt: "Mullins mover strapping a moving blanket around a piano in an Arizona home" },
+  { src: "/images/mullins-safe-move-800.webp", caption: "Gun safes, on floor protection", alt: "Two Mullins movers tilting a large gun safe onto a hand truck over protective floor runners" },
+  { src: "/images/mullins-loading-ramp-800.webp", caption: "Furniture wrapped before it leaves the house", alt: "Mullins mover rolling blanket-wrapped furniture up the ramp into the Mullins truck" },
+];
+
+export const crewPortraits = [
+  { src: "/images/mullins-crew-portrait-1-640.webp", alt: "Smiling Mullins Moving crew member in a Mullins cap and shirt" },
+  { src: "/images/mullins-crew-portrait-2-640.webp", alt: "Mullins Moving crew member in a Mullins cap and branded shirt" },
+  { src: "/images/mullins-crew-portrait-3-640.webp", alt: "Smiling Mullins Moving team member in a branded shirt" },
+];
+
+export const givingBack = {
+  src: "/images/mullins-giving-back-960.webp",
+  alt: "Mullins Moving crew unloading donated supplies from the Mullins truck with community volunteers",
+  caption: "Our crew and truck helping with a local donation drive.",
+};

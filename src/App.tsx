@@ -4,7 +4,7 @@ import { QuoteForm } from "./QuoteForm";
 import {
   badges, cityGroups, crew, faqs, finale, hero, journal, journey, movingGuidePdf, nap, navCities,
   proof, protection, quoteLink, resources, reviewsLinks, services, servicesSection, social, tagline,
-  turningPoint, u, valley, whyMullins, reviewsSection,
+  turningPoint, u, valley, whyMullins, reviewsSection, specialtyPhotos, crewPortraits, givingBack,
 } from "./content";
 
 /* ---------- Small pieces ---------- */
@@ -153,7 +153,7 @@ function useHeroVideo(heroRef: React.RefObject<HTMLElement | null>, videoRef: Re
     if (reduced || saveData) return;
     const desktop = window.matchMedia("(min-width: 960px) and (min-height: 680px)").matches;
     setMode(desktop ? "scrub" : "loop");
-    setSrc(desktop ? "/videos/mullins-hero-scroll-1280.mp4" : "/videos/mullins-hero-scroll-854.mp4");
+    setSrc(desktop ? "/videos/mullins-hero-loading-1280.mp4" : "/videos/mullins-hero-loading-854.mp4");
   }, []);
 
   useEffect(() => {
@@ -197,10 +197,10 @@ function Hero() {
     <section ref={heroRef} className={`hero hero-${mode}`} aria-labelledby="hero-title">
       <div className="hero-stage">
         <div className="hero-media">
-          <img className="hero-poster" src="/images/mullins-hero-poster-1280.webp"
-            srcSet="/images/mullins-hero-poster-854.webp 854w, /images/mullins-hero-poster-1280.webp 1280w"
+          <img className="hero-poster" src="/images/mullins-hero-loading-poster-1280.webp"
+            srcSet="/images/mullins-hero-loading-poster-854.webp 854w, /images/mullins-hero-loading-poster-1280.webp 1280w"
             sizes="100vw" width="1280" height="720" fetchPriority="high"
-            alt="Mullins mover wheeling a dolly up an Arizona driveway toward the purple and gold Mullins Moving truck" />
+            alt="Mullins mover wheeling boxes on a hand truck toward the ramp of the Mullins Moving truck outside an Arizona home" />
           {src && (
             <video ref={videoRef} className="hero-video" data-ready={ready} src={src} muted playsInline
               preload="auto" autoPlay={mode === "loop"} loop={mode === "loop"} aria-hidden="true"
@@ -323,6 +323,15 @@ function Protection() {
           </li>
         ))}
       </ul>
+      <h3 className="strip-title">Specialty items we move every week</h3>
+      <ul className="photo-strip cards">
+        {specialtyPhotos.map((ph, i) => (
+          <li key={ph.src} className="photo-card" style={st(i)}>
+            <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" width="800" height="1067" />
+            <span>{ph.caption}</span>
+          </li>
+        ))}
+      </ul>
     </Band>
   );
 }
@@ -368,6 +377,14 @@ function Crew() {
         </blockquote>
         <TextLink href={crew.cta.href}>{crew.cta.label}</TextLink>
       </>}>
+      <h3 className="strip-title">The faces you'll see on move day</h3>
+      <ul className="photo-strip portraits cards">
+        {crewPortraits.map((ph, i) => (
+          <li key={ph.src} className="photo-card" style={st(i)}>
+            <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" width="640" height="853" />
+          </li>
+        ))}
+      </ul>
       <ul className="values cards">
         {crew.values.map((v, i) => (
           <li key={v.name} className="card" style={st(i)}><h3>{v.name}</h3><p>“{v.standard}”</p></li>
@@ -407,29 +424,33 @@ function Services() {
 
 function Valley() {
   return (
-    <Section id="service-areas">
-      <div className="split split-intro">
-        <div>
-          <h2>{valley.title}</h2>
-          <p className="body-lg">{valley.body}</p>
-          <Ethos value={valley.value} line={valley.standard} />
-          <div className="stack-links">
-            <TextLink href={valley.cta.href}>{valley.cta.label}</TextLink>
-            <TextLink href={valley.longDistance.href}>{valley.longDistance.label}</TextLink>
-          </div>
+    <Band id="service-areas" tone="night" img="/images/mullins-truck-side-1280.webp"
+      srcSet="/images/mullins-truck-side-800.webp 800w, /images/mullins-truck-side-1280.webp 1280w"
+      alt="The purple and gold Mullins Moving truck parked on a sunny East Valley street" focus="62% 55%"
+      copy={<>
+        <h2>{valley.title}</h2>
+        <p className="body-lg">{valley.body}</p>
+        <Ethos value={valley.value} line={valley.standard} />
+        <div className="stack-links">
+          <TextLink href={valley.cta.href}>{valley.cta.label}</TextLink>
+          <TextLink href={valley.longDistance.href}>{valley.longDistance.label}</TextLink>
         </div>
+      </>}>
+      <div className="city-panel">
         <div className="city-groups">
           {cityGroups.map((g) => (
             <div key={g.title}>
               <h3>{g.title}</h3>
-              <ul>
-                {g.cities.map((c) => <li key={c.label}><a href={u(c.href)}>{c.label} movers</a></li>)}
-              </ul>
+              <ul>{g.cities.map((c) => <li key={c.label}><a href={u(c.href)}>{c.label} movers</a></li>)}</ul>
             </div>
           ))}
         </div>
+        <figure className="giving-back">
+          <img src={givingBack.src} alt={givingBack.alt} loading="lazy" decoding="async" width="960" height="720" />
+          <figcaption>{givingBack.caption}</figcaption>
+        </figure>
       </div>
-    </Section>
+    </Band>
   );
 }
 
@@ -510,6 +531,10 @@ function Finale() {
         <div className="finale-copy">
           <h2 id="finale-title">{finale.title}</h2>
           <p className="body-lg">{finale.body}</p>
+          <figure className="finale-photo">
+            <img src="/images/mullins-strong-guys-big-hearts-960.webp" loading="lazy" decoding="async" width="960" height="720"
+              alt="Back of the Mullins Moving truck reading Strong Guys, Big Hearts with a crew member sitting on the liftgate" />
+          </figure>
           <ul className="finale-contact">
             <li><Icon name="phone" /><span>Prefer to talk? <a href={nap.phoneLink}>{nap.phoneLabel}</a>, open 24/7</span></li>
             <li><Icon name="pin" /><span>{nap.street}, {nap.city}, {nap.region} {nap.zip}</span></li>
