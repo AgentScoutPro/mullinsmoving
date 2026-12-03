@@ -595,3 +595,45 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
   .quick-quote { grid-template-columns: 1fr; }
   .quick-quote .btn { width: 100%; }
 }
+
+/* ---------- Scroll-video hero ---------- */
+.hero { display: block; min-height: 0; overflow: visible; }
+.hero-stage { position: relative; min-height: min(100svh, 940px); display: flex; align-items: flex-end; overflow: hidden; }
+.hero-media { position: absolute; inset: 0; }
+.hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
+.hero-video { opacity: 0; transition: opacity .6s ease; }
+.hero-video[data-ready="true"] { opacity: 1; }
+/* Desktop scrub: the section is taller than the screen; the stage pins while the clip plays through. */
+.hero-scrub { height: 260vh; }
+.hero-scrub .hero-stage { position: sticky; top: 0; height: 100vh; min-height: 0; }
+.hero-scrub .hero-inner { transition: opacity .2s linear, transform .2s linear;
+  opacity: calc(1 - max(0, var(--hero-progress, 0) - .82) * 4);
+  transform: translateY(calc(max(0, var(--hero-progress, 0) - .82) * -120px)); }
+@media (min-width: 961px) {
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(11, 15, 22, .9) 0%, rgba(11, 15, 22, .74) 36%, rgba(11, 15, 22, .2) 70%, rgba(11, 15, 22, .05) 100%),
+    linear-gradient(0deg, rgba(11, 15, 22, .85) 0%, rgba(11, 15, 22, 0) 42%),
+    linear-gradient(180deg, rgba(11, 15, 22, .6) 0%, rgba(11, 15, 22, 0) 18%);
+}
+}
+@media (max-width: 960px) {
+  .hero-media img, .hero-media video { object-position: 64% 50%; }
+}
+
+.nowrap { white-space: nowrap; }
+.hero .lede { max-width: 44rem; }
+/* Pinned hero must fit one screen: scale type and spacing to the viewport height. */
+.hero-scrub .hero-stage { align-items: center; }
+.hero-scrub .hero-inner { padding: 92px 0 28px; }
+.hero-scrub .h1-main { font-size: clamp(2.3rem, min(6.2vw, 8.4vh), 4.6rem); }
+.hero-scrub .h1-sub { font-size: clamp(1.05rem, min(2vw, 2.8vh), 1.55rem); }
+.hero-scrub .hero-promise { margin-top: min(1.6rem, 2.4vh); font-size: clamp(1.4rem, min(3vw, 4vh), 2.2rem); }
+.hero-scrub .lede { margin-top: min(1rem, 1.6vh); }
+.hero-scrub .quick-quote { margin-top: min(2rem, 3vh); }
+.hero-scrub .hero-sub-actions { margin-top: min(1.4rem, 2vh); }
+.hero-scrub .trust { margin-top: min(1.8rem, 2.6vh); padding-top: min(1.4rem, 2vh); }
+@media (max-height: 800px) {
+  .hero-scrub .lede { font-size: .95rem; line-height: 1.6; }
+  .hero-scrub .quick-quote input, .hero-scrub .quick-quote .btn { min-height: 46px; }
+}

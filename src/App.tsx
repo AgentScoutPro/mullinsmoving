@@ -138,36 +138,95 @@ function HeroQuickQuote() {
   );
 }
 
+/**
+ * Scroll-scrubbed hero video (real Mullins footage).
+ * Desktop: the hero pins and the clip advances with scroll. Phones: a muted loop.
+ * Reduced motion / Save-Data: the poster frame only. Text is always in the HTML.
+ */
+function useHeroVideo(heroRef: React.RefObject<HTMLElement | null>, videoRef: React.RefObject<HTMLVideoElement | null>) {
+  const [mode, setMode] = useState<"poster" | "scrub" | "loop">("poster");
+  const [src, setSrc] = useState("");
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduced || saveData) return;
+    const desktop = window.matchMedia("(min-width: 960px) and (min-height: 680px)").matches;
+    setMode(desktop ? "scrub" : "loop");
+    setSrc(desktop ? "/videos/mullins-hero-scroll-1280.mp4" : "/videos/mullins-hero-scroll-854.mp4");
+  }, []);
+
+  useEffect(() => {
+    if (mode !== "scrub") return;
+    const hero = heroRef.current, video = videoRef.current;
+    if (!hero || !video) return;
+    let frame = 0;
+    const seek = () => {
+      frame = 0;
+      if (!Number.isFinite(video.duration) || video.seeking) return;
+      const box = hero.getBoundingClientRect();
+      const travel = Math.max(1, box.height - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -box.top / travel));
+      const t = progress * (video.duration - 0.05);
+      if (Math.abs(video.currentTime - t) > 1 / 30) video.currentTime = t;
+      hero.style.setProperty("--hero-progress", progress.toFixed(3));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(seek); };
+    video.addEventListener("loadedmetadata", seek);
+    video.addEventListener("seeked", seek);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    seek();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      video.removeEventListener("loadedmetadata", seek);
+      video.removeEventListener("seeked", seek);
+      cancelAnimationFrame(frame);
+    };
+  }, [mode, heroRef, videoRef]);
+
+  return { mode, src };
+}
+
 function Hero() {
+  const heroRef = React.useRef<HTMLElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+  const { mode, src } = useHeroVideo(heroRef, videoRef);
+
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <picture className="hero-media">
-        <img
-          data-parallax="0.22" src="/images/mullins-truck-1920.webp"
-          srcSet="/images/mullins-truck-720.webp 720w, /images/mullins-truck-1100.webp 1100w, /images/mullins-truck-1920.webp 1920w"
-          sizes="100vw" width="1920" height="1280" fetchPriority="high"
-          alt="Mullins Moving mover with a hand truck walking up a Mesa-area driveway beside the purple and gold Mullins box truck"
-        />
-      </picture>
-      <div className="hero-shade" aria-hidden="true" />
-      <div className="wrap hero-inner">
-        <h1 id="hero-title">
-          <span className="h1-main">{hero.h1Main}</span>
-          <span className="h1-sub">{hero.h1Sub}</span>
-        </h1>
-        <p className="hero-promise">{hero.promise}</p>
-        <p className="hero-tagline">{tagline.replace("™", "")}<sup>™</sup><span className="hero-heart" aria-hidden="true"><Icon name="heart" size={26} /></span></p>
-        <p className="lede">{hero.lede}</p>
-        <HeroQuickQuote />
-        <div className="hero-sub-actions">
-          <a className="hero-call" href={nap.phoneLink}><Icon name="phone" size={20} /> Call {nap.phoneLabel}</a>
-          <a className="hero-reviews" href={hero.reviews.href} rel="noopener" target="_blank">
-            <span className="stars" aria-hidden="true">★★★★★</span> {hero.reviews.label}
-          </a>
+    <section ref={heroRef} className={`hero hero-${mode}`} aria-labelledby="hero-title">
+      <div className="hero-stage">
+        <div className="hero-media">
+          <img className="hero-poster" src="/images/mullins-hero-poster-1280.webp"
+            srcSet="/images/mullins-hero-poster-854.webp 854w, /images/mullins-hero-poster-1280.webp 1280w"
+            sizes="100vw" width="1280" height="720" fetchPriority="high"
+            alt="Mullins mover wheeling a dolly up an Arizona driveway toward the purple and gold Mullins Moving truck" />
+          {src && (
+            <video ref={videoRef} className="hero-video" data-ready={ready} src={src} muted playsInline
+              preload="auto" autoPlay={mode === "loop"} loop={mode === "loop"} aria-hidden="true"
+              onLoadedData={() => setReady(true)} onError={() => setReady(false)} />
+          )}
         </div>
-        <ul className="trust" aria-label="Why clients trust Mullins Moving">
-          {hero.trust.map((t) => <li key={t}>{t}</li>)}
-        </ul>
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="wrap hero-inner">
+          <h1 id="hero-title">
+            <span className="h1-main">{hero.h1Main}</span>
+            <span className="h1-sub">{hero.h1Sub}</span>
+          </h1>
+          <p className="hero-promise">{hero.promise}</p>
+          <p className="hero-tagline">Top-Tier Moving. Driven with <span className="nowrap">Heart.<sup>™</sup><span className="hero-heart" aria-hidden="true"><Icon name="heart" size={26} /></span></span></p>
+          <p className="lede">{hero.lede}</p>
+          <HeroQuickQuote />
+          <div className="hero-sub-actions">
+            <a className="hero-call" href={nap.phoneLink}><Icon name="phone" size={20} /> Call {nap.phoneLabel}</a>
+            <a className="hero-reviews" href={hero.reviews.href} rel="noopener" target="_blank">
+              <span className="stars" aria-hidden="true">★★★★★</span> {hero.reviews.label}
+            </a>
+          </div>
+          <ul className="trust" aria-label="Why clients trust Mullins Moving">
+            {hero.trust.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
       </div>
     </section>
   );
