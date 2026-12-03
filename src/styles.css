@@ -345,14 +345,15 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .js .section:not(.is-in) .cards > * { opacity: 0; transform: translateY(36px) scale(.98); }
 
 /* ---------- Full-bleed photo band (section 3) ---------- */
-.band-section { padding-top: 0; background: var(--deep); }
+.band-section { --band-bg: 16, 22, 42; padding-top: 0; background: rgb(var(--band-bg)); }
+.band-tone-night { --band-bg: 11, 15, 22; }
 .band { position: relative; min-height: clamp(560px, 82vh, 820px); display: flex; align-items: center; overflow: hidden; }
 .band-media { position: absolute; inset: 0; overflow: hidden; }
 
 .band-shade {
   position: absolute; inset: 0;
   background:
-    linear-gradient(0deg, var(--deep) 0%, rgba(16, 22, 42, .85) 14%, rgba(16, 22, 42, 0) 42%),
+    linear-gradient(0deg, rgb(var(--band-bg)) 0%, rgba(var(--band-bg), .85) 14%, rgba(var(--band-bg), 0) 42%),
     linear-gradient(90deg, rgba(11, 15, 22, .95) 0%, rgba(11, 15, 22, .86) 34%, rgba(11, 15, 22, .35) 64%, rgba(11, 15, 22, .1) 100%);
 }
 .band-inner { position: relative; padding: clamp(5rem, 10vw, 7rem) 0 clamp(7rem, 12vw, 9rem); }
@@ -360,7 +361,17 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .band-copy .body-lg { margin-top: 1.3rem; color: rgba(255, 255, 255, .92); }
 .band-copy .ethos { background: rgba(11, 15, 22, .6); backdrop-filter: blur(6px); text-shadow: none; }
 .band-section .gold-line { z-index: 2; }
-.band-section .pillars { position: relative; z-index: 2; margin-top: -5rem; }
+.band-below { position: relative; z-index: 2; margin-top: -5rem; }
+.band-below > .ethos { margin-bottom: 0; }
+.band-right .band-copy { margin-left: auto; }
+.band-right .band-shade {
+  background:
+    linear-gradient(0deg, rgb(var(--band-bg)) 0%, rgba(var(--band-bg), .85) 14%, rgba(var(--band-bg), 0) 42%),
+    linear-gradient(270deg, rgba(11, 15, 22, .95) 0%, rgba(11, 15, 22, .86) 34%, rgba(11, 15, 22, .35) 64%, rgba(11, 15, 22, .1) 100%);
+}
+.card-text { margin-top: .6rem; color: var(--muted); }
+.card .text-link { margin-top: .9rem; }
+.band-copy .hire-question footer { color: rgba(255, 255, 255, .75); }
 
 /* parallax photos: image is oversized inside its frame and drifts on scroll */
 [data-parallax] { position: absolute !important; left: 0; top: -15% !important; width: 100%; height: 130% !important; object-fit: cover; will-change: transform; }
@@ -429,7 +440,8 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
   .hero-media img { object-position: 70% 50%; }
   .band-shade { background: linear-gradient(0deg, rgba(11, 15, 22, .97) 0%, rgba(11, 15, 22, .86) 55%, rgba(11, 15, 22, .55) 100%); }
   .band { align-items: flex-end; }
-  .band-section .pillars { margin-top: -3rem; }
+  .band-below { margin-top: -3rem; }
+  .band-right .band-shade { background: linear-gradient(0deg, rgba(11, 15, 22, .97) 0%, rgba(11, 15, 22, .86) 55%, rgba(11, 15, 22, .55) 100%); }
   .hero-shade { background: linear-gradient(0deg, rgba(11, 15, 22, .97) 0%, rgba(11, 15, 22, .85) 50%, rgba(11, 15, 22, .45) 100%); }
   .stats { grid-template-columns: 1fr; }
   .faq-list details p { padding-right: 0; }

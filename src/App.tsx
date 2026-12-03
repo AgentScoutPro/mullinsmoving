@@ -172,74 +172,72 @@ function TurningPoint() {
   );
 }
 
-function WhyMullins() {
+/** Full-width photo band: the photo spans the section, copy sits on a dark gradient, cards overlap the bottom. */
+function Band({ id, img, alt, srcSet, side = "left", focus = "50% 30%", tone = "deep", copy, children }: {
+  id?: string; img: string; alt: string; srcSet: string; side?: "left" | "right"; focus?: string;
+  tone?: "deep" | "night"; copy: ReactNode; children?: ReactNode;
+}) {
   return (
-    <section className="section band-section" data-reveal aria-labelledby="why-title">
+    <section id={id} className={`section band-section band-${side} band-tone-${tone}`} data-reveal>
       <div className="band">
-        <div className="band-media" aria-hidden="false">
-          <img data-parallax="0.18" src="/images/mullins-crew-1450.webp"
-            srcSet="/images/mullins-crew-800.webp 800w, /images/mullins-crew-1450.webp 1450w" sizes="100vw"
-            width="1450" height="1088" loading="lazy" decoding="async"
-            alt="The Mullins Moving crew in branded shirts celebrating with a happy client after her move" />
+        <div className="band-media">
+          <img data-parallax="0.18" src={img} srcSet={srcSet} sizes="100vw" loading="lazy" decoding="async" alt={alt}
+            style={{ objectPosition: focus }} />
         </div>
         <div className="band-shade" aria-hidden="true" />
         <span className="gold-line" aria-hidden="true" />
-        <div className="wrap band-inner">
-          <div className="band-copy">
-            <h2 id="why-title">{whyMullins.title}</h2>
-            <p className="body-lg">{whyMullins.body}</p>
-            <Ethos value={whyMullins.value} line={whyMullins.standard} />
-            <a className="btn btn-gold" href={quoteLink}>{whyMullins.cta.label}</a>
-          </div>
-        </div>
+        <div className="wrap band-inner"><div className="band-copy">{copy}</div></div>
       </div>
-      <div className="wrap">
-        <div className="pillars cards">
-          {whyMullins.pillars.map((p, i) => (
-            <article key={p.title} className="card" style={st(i)}>
-              <span className="icon-ring"><Icon name={p.icon} /></span>
-              <h3>{p.title}</h3>
-              <dl>
-                {p.items.map((it) => (
-                  <div key={it.name}><dt>{it.name}</dt><dd>{it.text}</dd></div>
-                ))}
-              </dl>
-            </article>
-          ))}
-        </div>
-      </div>
+      {children && <div className="wrap band-below">{children}</div>}
     </section>
+  );
+}
+
+function WhyMullins() {
+  return (
+    <Band img="/images/mullins-crew-1450.webp" srcSet="/images/mullins-crew-800.webp 800w, /images/mullins-crew-1450.webp 1450w"
+      alt="The Mullins Moving crew in branded shirts celebrating with a happy client after her move" focus="60% 12%"
+      copy={<>
+        <h2>{whyMullins.title}</h2>
+        <p className="body-lg">{whyMullins.body}</p>
+        <Ethos value={whyMullins.value} line={whyMullins.standard} />
+        <a className="btn btn-gold" href={quoteLink}>{whyMullins.cta.label}</a>
+      </>}>
+      <div className="pillars cards">
+        {whyMullins.pillars.map((p, i) => (
+          <article key={p.title} className="card" style={st(i)}>
+            <span className="icon-ring"><Icon name={p.icon} /></span>
+            <h3>{p.title}</h3>
+            <dl>{p.items.map((it) => <div key={it.name}><dt>{it.name}</dt><dd>{it.text}</dd></div>)}</dl>
+          </article>
+        ))}
+      </div>
+    </Band>
   );
 }
 
 function Protection() {
   return (
-    <Section>
-      <div className="split split-media reverse">
-        <figure className="photo photo-tall">
-          <img data-parallax="0.12" src="/images/mullins-packing-1000.webp" srcSet="/images/mullins-packing-600.webp 600w, /images/mullins-packing-1000.webp 1000w"
-            sizes="(min-width: 960px) 40vw, 100vw" width="1000" height="1500" loading="lazy" decoding="async"
-            alt="Mullins mover loading blanket-wrapped and shrink-wrapped furniture into an organized moving truck" />
-        </figure>
-        <div>
-          <h2>{protection.title}</h2>
-          <p className="body-lg">{protection.body}</p>
-          <ul className="feature-list cards">
-            {protection.items.map((i, idx) => (
-              <li key={i.title} className="card card-row" style={st(idx)}>
-                <span className="icon-ring"><Icon name={i.icon} /></span>
-                <div>
-                  <h3>{i.title}</h3>
-                  <p>{i.text}</p>
-                  {i.link && <TextLink href={i.link.href}>{i.link.label}</TextLink>}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <Ethos value={protection.value} line={protection.standard} />
-        </div>
-      </div>
-    </Section>
+    <Band tone="night" side="right" img="/images/mullins-packing-1000.webp"
+      srcSet="/images/mullins-packing-600.webp 600w, /images/mullins-packing-1000.webp 1000w"
+      alt="Mullins mover loading blanket-wrapped and shrink-wrapped furniture into an organized moving truck" focus="50% 38%"
+      copy={<>
+        <h2>{protection.title}</h2>
+        <p className="body-lg">{protection.body}</p>
+        <Ethos value={protection.value} line={protection.standard} />
+        <a className="btn btn-gold" href={quoteLink}>Request a Quote</a>
+      </>}>
+      <ul className="pillars cards">
+        {protection.items.map((i, idx) => (
+          <li key={i.title} className="card" style={st(idx)}>
+            <span className="icon-ring"><Icon name={i.icon} /></span>
+            <h3>{i.title}</h3>
+            <p className="card-text">{i.text}</p>
+            {i.link && <TextLink href={i.link.href}>{i.link.label}</TextLink>}
+          </li>
+        ))}
+      </ul>
+    </Band>
   );
 }
 
@@ -269,33 +267,28 @@ function Journey() {
 
 function Crew() {
   return (
-    <Section id="crew">
-      <div className="split split-media">
-        <div>
-          <h2>{crew.title}</h2>
-          <p className="body-lg">{crew.body}</p>
-          <ol className="ladder" aria-label="The Mullins leadership path">
-            {crew.ladder.map((r) => <li key={r}>{r}</li>)}
-          </ol>
-          <blockquote className="hire-question">
-            <p>“{crew.question}”</p>
-            <footer>The question behind every Mullins hire</footer>
-          </blockquote>
-          <TextLink href={crew.cta.href}>{crew.cta.label}</TextLink>
-        </div>
-        <figure className="photo photo-wide">
-          <img data-parallax="0.12" src="/images/mullins-driver-1400.webp" srcSet="/images/mullins-driver-800.webp 800w, /images/mullins-driver-1400.webp 1400w"
-            sizes="(min-width: 960px) 45vw, 100vw" width="1400" height="933" loading="lazy" decoding="async"
-            alt="Smiling Mullins Moving driver in the cab of the purple Mullins truck in front of an Arizona home" />
-        </figure>
-      </div>
+    <Band id="crew" tone="night" img="/images/mullins-driver-1400.webp"
+      srcSet="/images/mullins-driver-800.webp 800w, /images/mullins-driver-1400.webp 1400w"
+      alt="Smiling Mullins Moving driver in the cab of the purple Mullins truck in front of an Arizona home" focus="62% 35%"
+      copy={<>
+        <h2>{crew.title}</h2>
+        <p className="body-lg">{crew.body}</p>
+        <ol className="ladder" aria-label="The Mullins leadership path">
+          {crew.ladder.map((r) => <li key={r}>{r}</li>)}
+        </ol>
+        <blockquote className="hire-question">
+          <p>“{crew.question}”</p>
+          <footer>The question behind every Mullins hire</footer>
+        </blockquote>
+        <TextLink href={crew.cta.href}>{crew.cta.label}</TextLink>
+      </>}>
       <ul className="values cards">
         {crew.values.map((v, i) => (
           <li key={v.name} className="card" style={st(i)}><h3>{v.name}</h3><p>“{v.standard}”</p></li>
         ))}
       </ul>
       <Ethos value={crew.value} line={crew.standard} />
-    </Section>
+    </Band>
   );
 }
 
