@@ -155,6 +155,7 @@ p { margin: 0; }
 .lede { max-width: 38rem; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.1rem); color: var(--text); }
 .trust { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); max-width: 54rem; }
 .trust li { display: flex; align-items: center; gap: .55rem; font-size: .93rem; font-weight: 600; color: var(--white); }
+.hero .trust { margin-top: 1.8rem; }
 .trust li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 
 /* ---------- Sections ---------- */
@@ -510,3 +511,87 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .js .reviews:not(.is-in) .review-rows { opacity: 0; transform: translateY(30px); }
 .reviews .review-rows { transition: opacity .9s var(--ease) .2s, transform .9s var(--ease) .2s; }
 @media (prefers-reduced-motion: reduce) { .js .reviews:not(.is-in) .review-rows { opacity: 1; transform: none; } }
+
+/* ---------- Client feedback pass: fewer outlines and decorations, more real photo and plain type ---------- */
+.gold-line { display: none; }
+.card, .review-card { border-color: transparent; }
+.card:hover, .review-card:hover { border-color: rgba(230, 165, 25, .45); }
+.values .card { border-top: 0; }
+.ethos { padding: 0; background: none !important; border: 0; border-radius: 0; color: var(--text); }
+.ethos strong { color: var(--white); }
+.badges li { border: 0; background: rgba(255, 255, 255, .07); }
+.city-groups h3 { border-bottom: 0; padding-bottom: 0; color: var(--gold-warm); font-family: var(--body); font-weight: 700; font-size: 1.05rem; }
+.faq-list, .faq-list details { border-color: rgba(255, 255, 255, .08); }
+.plus { border-color: rgba(230, 165, 25, .6); }
+
+/* ---------- Quote section ---------- */
+.finale { text-align: left; }
+.finale-inner { max-width: var(--max); display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+.finale-copy .body-lg { margin-top: 1.1rem; }
+.finale-contact { display: grid; gap: .9rem; margin-top: 2rem; }
+.finale-contact li { display: flex; gap: .8rem; align-items: center; color: var(--white); }
+.finale-contact .icon { color: var(--gold-warm); flex: none; }
+.finale-contact a { color: var(--white); font-weight: 700; }
+.finale .finale-ethos { margin: 2.2rem 0 0; padding-top: 0; border-top: 0; max-width: 34rem; }
+.quote-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 18px;
+  background: rgba(11, 15, 22, .82); box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+}
+.quote-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.quote-grid label { display: grid; gap: .4rem; font-size: .92rem; font-weight: 600; color: var(--white); }
+.quote-grid .span-2 { grid-column: 1 / -1; }
+.optional { font-weight: 500; color: var(--muted); }
+.quote-grid input, .quote-grid select, .quote-grid textarea {
+  width: 100%; min-height: 48px; padding: .7rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px;
+  background: rgba(255, 255, 255, .06); color: var(--white); font: 500 1rem/1.4 var(--body);
+}
+.quote-grid select option { color: #111; }
+.quote-grid input:focus, .quote-grid select:focus, .quote-grid textarea:focus { outline: none; border-color: var(--gold); background: rgba(255, 255, 255, .1); }
+.quote-grid input[type="date"] { color-scheme: dark; }
+.hp { position: absolute; left: -9999px; }
+.quote-submit { width: 100%; margin-top: 1.4rem; min-height: 56px; font-size: 1.02rem; }
+.quote-submit:disabled { opacity: .7; cursor: progress; }
+.quote-note { margin-top: .9rem; font-size: .9rem; color: var(--muted); text-align: center; }
+.quote-error { color: var(--white); }
+.quote-error a, .quote-done a { color: var(--gold-warm); font-weight: 700; }
+.quote-done h3 { font-size: 1.5rem; }
+.quote-done p { margin-top: .8rem; }
+@media (min-width: 960px) { .finale-inner { grid-template-columns: .85fr 1.15fr; } }
+@media (max-width: 640px) { .quote-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Footer regions ---------- */
+.footer-regions { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.footer-regions h3 { margin-bottom: .6rem; font: 700 .98rem/1.3 var(--body); color: var(--gold-warm); }
+.social a { display: inline-block; padding: .45rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.social a:hover { background: var(--gold); color: var(--midnight); }
+
+/* ---------- Hero (local SEO version) ---------- */
+.hero h1 { display: grid; gap: .7rem; max-width: 48rem; flex-direction: initial; }
+.h1-main { font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; }
+.h1-sub { font-family: var(--body); font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.3; color: var(--gold-warm); }
+.hero-promise { margin-top: 1.6rem; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; color: var(--white); }
+.hero .hero-tagline { display: block; margin-top: .35rem; color: var(--white) !important; font-weight: 600; }
+.hero-tagline sup { font-size: .55em; }
+.hero-heart { color: var(--gold); display: inline-flex; vertical-align: -5px; margin-left: .3rem; }
+.quick-quote {
+  display: grid; grid-template-columns: 1fr 1fr auto; gap: .6rem; max-width: 46rem; margin-top: 2rem;
+  padding: .6rem; border-radius: 12px; background: rgba(11, 15, 22, .72); backdrop-filter: blur(8px);
+}
+.quick-quote input {
+  width: 100%; min-height: 52px; padding: .7rem 1rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px;
+  background: rgba(255, 255, 255, .08); color: var(--white); font: 500 1rem var(--body);
+}
+.quick-quote input::placeholder { color: rgba(255, 255, 255, .7); }
+.quick-quote input:focus { outline: none; border-color: var(--gold); }
+.hero-sub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.4rem; }
+.hero-call { display: inline-flex; align-items: center; gap: .5rem; color: var(--white); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.hero-call .icon { color: var(--gold); }
+.hero-call:hover { color: var(--gold-warm); }
+.hero-reviews { display: inline-flex; align-items: center; gap: .55rem; color: var(--white); font-weight: 600; text-decoration: none; }
+.hero-reviews .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: .08em; }
+.hero-reviews:hover { color: var(--gold-warm); }
+@media (max-width: 760px) {
+  .quick-quote { grid-template-columns: 1fr; }
+  .quick-quote .btn { width: 100%; }
+}

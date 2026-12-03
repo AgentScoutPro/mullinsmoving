@@ -19,7 +19,9 @@ export const nap = {
   mc: "1647731",
 };
 
-export const quoteLink = u("/contact");
+// On the homepage every "Request a Quote" jumps to the on-page quote form.
+export const quoteLink = "#quote";
+export const contactPage = u("/contact");
 export const tagline = "Top-Tier Moving. Driven with Heart.™";
 
 export type NavLink = { label: string; href: string };
@@ -27,13 +29,13 @@ export type NavLink = { label: string; href: string };
 export const services: (NavLink & { blurb: string; icon: string })[] = [
   { icon: "home", label: "Residential Moving", href: "/residential-moving", blurb: "Single-family homes in the Valley, from first starter home to luxury estate, packed, protected and placed." },
   { icon: "building", label: "Apartment Moving", href: "/contact", blurb: "Apartments, condos and townhomes: elevators, stairs, loading zones and move-in windows handled." },
-  { icon: "pin", label: "Local Moving", href: "/local-moving", blurb: "Across town or across the Valley, on time and organized." },
-  { icon: "truck", label: "Long-Distance Moving", href: "/long-distance-moving", blurb: "Interstate moves under our own USDOT authority." },
-  { icon: "building", label: "Commercial Moving", href: "/commercial-moving-services", blurb: "Office moves scheduled to keep downtime to a minimum." },
-  { icon: "gem", label: "White Glove Moving", href: "/white-glove-moving-service", blurb: "Artwork, antiques and high-value pieces, handled like our own." },
-  { icon: "heart", label: "Senior Moving", href: "/senior-moving-services-az", blurb: "Patient, respectful help for a parent's next season." },
-  { icon: "medal", label: "Military Moving", href: "/military-movers", blurb: "Flexible, dependable moves for the people who serve." },
-  { icon: "shield", label: "First Responder Moving", href: "/first-responder-movers", blurb: "Thank-you-level care for those who show up for us." },
+  { icon: "pin", label: "Local Moving", href: "/local-moving", blurb: "Local movers for moves across town or across the Valley." },
+  { icon: "truck", label: "Long-Distance Moving", href: "/long-distance-moving", blurb: "Interstate moves out of Arizona under our own USDOT authority." },
+  { icon: "building", label: "Commercial Moving", href: "/commercial-moving-services", blurb: "Office and business moves scheduled around your hours." },
+  { icon: "gem", label: "White Glove Moving", href: "/white-glove-moving-service", blurb: "Extra wrapping and careful handling for art, antiques and high-value pieces." },
+  { icon: "heart", label: "Senior Moving", href: "/senior-moving-services-az", blurb: "Downsizing, assisted-living and senior moves at a patient pace." },
+  { icon: "medal", label: "Military Moving", href: "/military-movers", blurb: "Dependable moving for military families." },
+  { icon: "shield", label: "First Responder Moving", href: "/first-responder-movers", blurb: "Dependable moving for first responder families." },
 ];
 
 export const navCities: NavLink[] = [
@@ -109,32 +111,33 @@ export const badges = [
 /* ---------- Homepage sections. Each one is driven by a line from the ethos. ---------- */
 
 export const hero = {
-  eyebrow: tagline,
-  h1Kicker: "Phoenix & East Valley Movers",
-  h1Display: "Zero Stress. 100% Trust.",
-  lede: "Premium movers for Arizona homes and businesses. Careful protection, clear communication and transparent pricing, from a family-owned crew based in Mesa.",
-  trust: ["5-Star Rated", "Family-Owned in Mesa", "Licensed & Insured · USDOT 4250923", "Open 24/7"],
-  ethos: "We move people forward.",
+  // H1 carries the local search terms; the brand promise sits right under it.
+  h1Main: "Phoenix & East Valley Movers",
+  h1Sub: "Top-Tier Residential, Apartment & Commercial Moving",
+  promise: "Zero Stress. 100% Trust.",
+  lede: "Family-owned and based in Mesa, we move homes, apartments and businesses across Mesa, Gilbert, Chandler, Queen Creek, Scottsdale, Phoenix and the West Valley, across town or across the country.",
+  reviews: { label: "255+ five-star Google reviews", href: "https://www.google.com/maps?cid=4899447267962547978" },
+  trust: ["Family-owned in Mesa", "Licensed & insured · USDOT 4250923", "Local & long-distance", "Open 24/7"],
 };
 
 export const turningPoint = {
-  title: "Moving isn't about boxes. It's about what comes next.",
-  body: "A new job, a new baby, a new school, a fresh start after a hard season. Every move is a turning point. Mullins Moving is a heart-centered Phoenix moving company that handles the physical move with excellence and honors what it means to you, across Phoenix, Scottsdale, Chandler, Gilbert, Mesa, Tempe, Paradise Valley and the rest of Arizona.",
+  title: "Whatever brings you to your next address, we'll get you there.",
+  body: "A bigger house in Gilbert, a first apartment in Tempe, a parent downsizing in Mesa, an office relocating in Phoenix. We plan the move around your timeline and your belongings, and we know what a move means for the people making it. Pick the move that sounds like yours.",
   moments: [
-    { icon: "home", title: "A growing family", text: "More room, a new school, a home that fits.", href: "/residential-moving" },
-    { icon: "gem", title: "A treasured home", text: "Art, antiques and finishes that deserve white-glove care.", href: "/white-glove-moving-service" },
-    { icon: "truck", title: "A new job out of state", text: "Interstate moves, planned and on schedule.", href: "/long-distance-moving" },
-    { icon: "heart", title: "A parent's next season", text: "Downsizing with patience and dignity.", href: "/senior-moving-services-az" },
-    { icon: "building", title: "A business on the move", text: "Office relocations that keep you working.", href: "/commercial-moving-services" },
-    { icon: "medal", title: "Those who serve", text: "Military and first responder families.", href: "/military-movers" },
+    { icon: "home", title: "A growing family", text: "Residential moving for homes of every size.", href: "/residential-moving" },
+    { icon: "gem", title: "A treasured home", text: "White-glove moving for art, antiques and fine furniture.", href: "/white-glove-moving-service" },
+    { icon: "truck", title: "A new job out of state", text: "Long-distance and interstate moving from Phoenix.", href: "/long-distance-moving" },
+    { icon: "heart", title: "A parent's next season", text: "Senior moving and downsizing help, at a patient pace.", href: "/senior-moving-services-az" },
+    { icon: "building", title: "A business on the move", text: "Commercial and office moving with minimal downtime.", href: "/commercial-moving-services" },
+    { icon: "medal", title: "Those who serve", text: "Moving help for military and first responder families.", href: "/military-movers" },
   ],
   value: "Our Purpose",
   standard: "We handle the physical move with excellence while honoring the emotional weight behind it.",
 };
 
 export const whyMullins = {
-  title: "Trusted movers. Punctual crews. Zero stress.",
-  body: "Our crews arrive on time, in uniform, and treat your belongings like their own. Every move gets a tailored plan, so you can stop worrying about the day and start looking forward to what comes after it.",
+  title: "Trusted movers who show up on time and treat your home like theirs.",
+  body: "Every Mullins crew arrives uniformed, trained and on time. You get a written plan, a set arrival window and one person to call with questions.",
   pillars: [
     {
       icon: "people",
@@ -168,7 +171,7 @@ export const whyMullins = {
 
 export const protection = {
   title: "Professional. Comprehensive. Personal.",
-  body: "Our pride is in how we protect what matters most: your belongings, your home and your time.",
+  body: "Floors, doorways and banisters are covered before the first box moves. Furniture is blanket-wrapped and shrink-wrapped, fragile items are padded, and the truck is loaded so nothing shifts on the road.",
   items: [
     {
       icon: "box",
@@ -193,7 +196,7 @@ export const protection = {
 
 export const journey = {
   title: "Your move, step by step.",
-  body: "No guesswork, no pressure. Here's exactly what happens from your first call to the day after you've settled in.",
+  body: "Here's exactly what happens from your first call to the day after you've settled in, so you always know what's next.",
   steps: [
     { title: "Initial Contact", text: "Call, text or request a quote online. We answer 24/7." },
     { title: "Gather Move Details", text: "Your home, your timeline, stairs, elevators, HOA rules and the pieces that matter most." },
@@ -210,7 +213,7 @@ export const journey = {
 
 export const crew = {
   title: "Movers who become leaders.",
-  body: "We hire for character first. Strength we can train. Every Mullins mover has a path to grow, and every job is a chance to build skill, character and a future.",
+  body: "We hire for character first and train the rest. Every Mullins mover can grow from crew member to lead, manager and leader, so the people in your home are people we'd trust anywhere.",
   ladder: ["Crew", "Lead", "Manager", "Leader"],
   question: "Would I trust this person alone in a client's home with no one watching?",
   values: [
@@ -226,15 +229,15 @@ export const crew = {
 };
 
 export const servicesSection = {
-  title: "Local and long-distance. Residential and commercial.",
-  body: "Full and partial packing, unpacking, and specialty handling for safes, pianos and artwork come with every service.",
+  title: "Moving services for every kind of move.",
+  body: "Full or partial packing, unpacking, and safe, piano and artwork moving are available with any of these services.",
   value: "Inclusiveness",
   standard: "Apartment, mansion or office, every home gets the same care.",
 };
 
 export const valley = {
   title: "Rooted in Mesa. Moving the whole Valley.",
-  body: "Proudly serving metro Phoenix, Maricopa County and communities across Arizona. Choose your city to see how we move people forward there.",
+  body: "Our home base is Mesa, and most of our moves are in the East Valley. We also move families and businesses every week in Phoenix, Scottsdale and the West Valley. Find your city below.",
   longDistance: { label: "Moving out of Arizona? Explore long-distance moving", href: "/long-distance-moving" },
   cta: { label: "See Every Area We Serve", href: "/service-areas" },
   value: "Community",
@@ -243,9 +246,9 @@ export const valley = {
 
 export const proof = {
   title: "Why Arizona families call us again.",
-  body: "Families and businesses across the Valley trust Mullins with their homes, their offices and their biggest days. Read their stories in their own words.",
+  body: "Read what Valley families and businesses say about their move with Mullins.",
   stats: [
-    { value: "5★", label: "Rated by our clients" },
+    { value: "255+", label: "Five-star reviews from Mullins clients" },
     { value: "24/7", label: "Answering when you need us" },
     { value: "DOT", label: `Licensed interstate mover · MC ${nap.mc}` },
   ],
@@ -280,14 +283,14 @@ export const journal = {
 };
 
 export const finale = {
-  title: "Ready for a smooth move?",
-  body: "Tell us where you're headed and what matters most. We'll take it from there.",
+  title: "Get your free moving quote.",
+  body: "Tell us where you're moving from and to, and we'll get back to you with a clear, upfront quote.",
   ethos: "Mullins Moving exists to move people forward. We're here to protect your peace of mind, grow leaders on our crews, and leave every person and place better than we found it.",
 };
 
 export const reviewsSection = {
   title: "Stories worth moving.",
-  body: "Real words from families and businesses who moved with Mullins, pulled from our Google reviews.",
+  body: "Over 255 five-star reviews from Mullins clients. Here are a few of them.",
   googleMapsUrl: "https://www.google.com/maps?cid=4899447267962547978",
   value: "Honoring the Moment",
   standard: "New baby, new job, loss or a fresh start, we treat every move with respect and sensitivity.",

@@ -1,5 +1,6 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import React, { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Reviews } from "./Reviews";
+import { QuoteForm } from "./QuoteForm";
 import {
   badges, cityGroups, crew, faqs, finale, hero, journal, journey, movingGuidePdf, nap, navCities,
   proof, protection, quoteLink, resources, reviewsLinks, services, servicesSection, social, tagline,
@@ -115,6 +116,28 @@ function Header() {
 
 /* ---------- Sections ---------- */
 
+/** Hero quick-start: fills the from/to fields of the on-page quote form and jumps to it. */
+function HeroQuickQuote() {
+  function start(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const form = document.querySelector<HTMLFormElement>("#quote form");
+    if (form) {
+      (form.elements.namedItem("from") as HTMLInputElement).value = String(data.get("from") || "");
+      (form.elements.namedItem("to") as HTMLInputElement).value = String(data.get("to") || "");
+    }
+    document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" });
+    window.setTimeout(() => (form?.elements.namedItem("name") as HTMLInputElement | null)?.focus({ preventScroll: true }), 700);
+  }
+  return (
+    <form className="quick-quote" action="#quote" onSubmit={start} aria-label="Start your moving quote">
+      <label><span className="sr-only">Moving from</span><input name="from" placeholder="Moving from (city or ZIP)" autoComplete="postal-code" /></label>
+      <label><span className="sr-only">Moving to</span><input name="to" placeholder="Moving to (city or ZIP)" /></label>
+      <button className="btn btn-gold" type="submit">Get My Free Quote</button>
+    </form>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -123,20 +146,24 @@ function Hero() {
           data-parallax="0.22" src="/images/mullins-truck-1920.webp"
           srcSet="/images/mullins-truck-720.webp 720w, /images/mullins-truck-1100.webp 1100w, /images/mullins-truck-1920.webp 1920w"
           sizes="100vw" width="1920" height="1280" fetchPriority="high"
-          alt="Mullins Moving mover with a hand truck walking up a Phoenix-area driveway beside the purple and gold Mullins box truck"
+          alt="Mullins Moving mover with a hand truck walking up a Mesa-area driveway beside the purple and gold Mullins box truck"
         />
       </picture>
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-inner">
         <h1 id="hero-title">
-          <span className="h1-kicker">{hero.h1Kicker}</span>
-          <span className="h1-display">{hero.h1Display.split(/(?<=\.)\s+/).map((line) => <span key={line} className="h1-line">{line}</span>)}</span>
+          <span className="h1-main">{hero.h1Main}</span>
+          <span className="h1-sub">{hero.h1Sub}</span>
         </h1>
-        <p className="hero-tagline">{tagline}</p>
+        <p className="hero-promise">{hero.promise}</p>
+        <p className="hero-tagline">{tagline.replace("™", "")}<sup>™</sup><span className="hero-heart" aria-hidden="true"><Icon name="heart" size={26} /></span></p>
         <p className="lede">{hero.lede}</p>
-        <div className="actions">
-          <a className="btn btn-gold" href={quoteLink}>Request a Quote</a>
-          <a className="btn btn-outline" href={nap.phoneLink}><Icon name="phone" size={18} /> Call {nap.phoneLabel}</a>
+        <HeroQuickQuote />
+        <div className="hero-sub-actions">
+          <a className="hero-call" href={nap.phoneLink}><Icon name="phone" size={20} /> Call {nap.phoneLabel}</a>
+          <a className="hero-reviews" href={hero.reviews.href} rel="noopener" target="_blank">
+            <span className="stars" aria-hidden="true">★★★★★</span> {hero.reviews.label}
+          </a>
         </div>
         <ul className="trust" aria-label="Why clients trust Mullins Moving">
           {hero.trust.map((t) => <li key={t}>{t}</li>)}
@@ -406,7 +433,6 @@ function Journal() {
         {journal.posts.map((p, i) => (
           <li key={p.href} style={st(i)}>
             <a className="card card-link" href={u(p.href)}>
-              <span className="post-kicker">{p.kicker}</span>
               <h3>{p.title}</h3>
               <span className="go">Read the guide →</span>
             </a>
@@ -422,13 +448,17 @@ function Finale() {
   return (
     <section className="finale" id="quote" aria-labelledby="finale-title" data-reveal>
       <div className="wrap finale-inner">
-        <h2 id="finale-title">{finale.title}</h2>
-        <p className="body-lg">{finale.body}</p>
-        <div className="actions center">
-          <a className="btn btn-gold" href={quoteLink}>Get Your Free Estimate</a>
-          <a className="btn btn-outline" href={nap.phoneLink}><Icon name="phone" size={18} /> Call {nap.phoneLabel}</a>
+        <div className="finale-copy">
+          <h2 id="finale-title">{finale.title}</h2>
+          <p className="body-lg">{finale.body}</p>
+          <ul className="finale-contact">
+            <li><Icon name="phone" /><span>Prefer to talk? <a href={nap.phoneLink}>{nap.phoneLabel}</a>, open 24/7</span></li>
+            <li><Icon name="pin" /><span>{nap.street}, {nap.city}, {nap.region} {nap.zip}</span></li>
+            <li><Icon name="shield" /><span>Licensed and insured · USDOT {nap.usdot} · MC {nap.mc}</span></li>
+          </ul>
+          <p className="finale-ethos">{finale.ethos}</p>
         </div>
-        <p className="finale-ethos">{finale.ethos}</p>
+        <QuoteForm />
       </div>
     </section>
   );
@@ -478,11 +508,16 @@ function Footer() {
         </div>
         <div className="footer-cities">
           <h2 className="footer-h">Service Areas</h2>
-          <ul className="footer-links cols">
-            {cityGroups.flatMap((g) => g.cities).sort((a, b) => a.label.localeCompare(b.label)).map((c) => (
-              <li key={c.label}><a href={u(c.href)}>{c.label}</a></li>
+          <div className="footer-regions">
+            {cityGroups.map((g) => (
+              <div key={g.title}>
+                <h3>{g.title}</h3>
+                <ul className="footer-links">
+                  {g.cities.map((c) => <li key={c.label}><a href={u(c.href)}>{c.label} movers</a></li>)}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
       <div className="wrap footer-base">
