@@ -25,7 +25,8 @@ export const tagline = "Top-Tier Moving. Driven with Heart.™";
 export type NavLink = { label: string; href: string };
 
 export const services: (NavLink & { blurb: string; icon: string })[] = [
-  { icon: "home", label: "Residential Moving", href: "/residential-moving", blurb: "Homes of every size, packed, protected and placed with care." },
+  { icon: "home", label: "Residential Moving", href: "/residential-moving", blurb: "Single-family homes in the Valley, from first starter home to luxury estate, packed, protected and placed." },
+  { icon: "building", label: "Apartment Moving", href: "/contact", blurb: "Apartments, condos and townhomes: elevators, stairs, loading zones and move-in windows handled." },
   { icon: "pin", label: "Local Moving", href: "/local-moving", blurb: "Across town or across the Valley, on time and organized." },
   { icon: "truck", label: "Long-Distance Moving", href: "/long-distance-moving", blurb: "Interstate moves under our own USDOT authority." },
   { icon: "building", label: "Commercial Moving", href: "/commercial-moving-services", blurb: "Office moves scheduled to keep downtime to a minimum." },
@@ -46,27 +47,34 @@ export const navCities: NavLink[] = [
 const northPhx = "/north-phoenix-az-anthem-peoria";
 const westPhx = "/move-to-west-phoenix-az";
 
+// Phoenix, East Valley and West Valley are listed separately, per Derek. East Valley first (priority market).
 export const cityGroups: { title: string; cities: NavLink[] }[] = [
   {
     title: "East Valley",
     cities: navCities.filter((c) => ["Mesa", "Gilbert", "Chandler", "Queen Creek", "San Tan Valley", "Apache Junction", "Ahwatukee", "Tempe"].includes(c.label)),
   },
   {
-    title: "Scottsdale & Northeast",
-    cities: navCities.filter((c) => ["Scottsdale", "Paradise Valley", "Fountain Hills"].includes(c.label)).concat([
-      { label: "Carefree", href: northPhx },
-    ]),
+    title: "Phoenix",
+    cities: [
+      ...navCities.filter((c) => c.label === "Phoenix"),
+      { label: "North Phoenix", href: northPhx },
+      { label: "West Phoenix", href: westPhx },
+      { label: "Anthem", href: northPhx },
+    ],
   },
   {
-    title: "Phoenix & West Valley",
+    title: "West Valley",
     cities: [
-      ...navCities.filter((c) => ["Phoenix", "Glendale", "Peoria", "Surprise", "Goodyear"].includes(c.label)),
-      { label: "North Phoenix", href: northPhx },
-      { label: "Anthem", href: northPhx },
-      { label: "West Phoenix", href: westPhx },
+      ...navCities.filter((c) => ["Glendale", "Peoria", "Surprise", "Goodyear"].includes(c.label)),
       { label: "Avondale", href: westPhx },
       { label: "Litchfield Park", href: westPhx },
     ],
+  },
+  {
+    title: "Scottsdale & Northeast Valley",
+    cities: navCities.filter((c) => ["Scottsdale", "Paradise Valley", "Fountain Hills"].includes(c.label)).concat([
+      { label: "Carefree", href: northPhx },
+    ]),
   },
 ];
 
