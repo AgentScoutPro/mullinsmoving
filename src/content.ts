@@ -112,10 +112,10 @@ export const badges = [
 
 export const hero = {
   // H1 carries the local search terms; the brand promise sits right under it.
-  h1Main: "Phoenix & East Valley Movers",
-  h1Sub: "Top-Tier Residential, Apartment & Commercial Moving",
+  h1Main: "Top Rated Movers Serving the Greater Phoenix Area",
+  h1Sub: "Local & Long-Distance Moving for Homes, Apartments & Businesses",
   promise: "Zero Stress. 100% Trust.",
-  lede: "Family-owned and based in Mesa, we move homes, apartments and businesses across Mesa, Gilbert, Chandler, Queen Creek, Scottsdale, Phoenix and the West Valley, across town or across the country.",
+  lede: "We’re a family-owned moving company based in Mesa, serving Phoenix, Scottsdale, the East Valley from Gilbert to Queen Creek, and the West Valley, including Peoria and Goodyear.",
   reviews: { label: "255+ five-star Google reviews", href: "https://www.google.com/maps?cid=4899447267962547978" },
   trust: ["Family-owned in Mesa", "Licensed & insured · USDOT 4250923", "Local & long-distance", "Open 24/7"],
 };
